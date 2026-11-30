@@ -1,0 +1,96 @@
+/* pantalla de registro */
+
+.registro-screen {
+  background: linear-gradient(180deg, #e7f9ee 0%, #f5fcf7 130px, #ffffff 250px);
+}
+
+.back-link-registro {
+  color: #169a49;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-link-registro:hover {
+  color: #117a39;
+  text-decoration: underline;
+}
+
+.registro-title {
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.registro-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #475569;
+  margin-bottom: 0.45rem;
+}
+
+.registro-input {
+  height: 48px;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  font-size: 0.93rem;
+  color: #1e293b;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+.registro-input::placeholder {
+  color: #94a3b8;
+}
+
+.registro-input:focus {
+  border-color: #169a49;
+  box-shadow: 0 0 0 3px rgba(22, 154, 73, 0.14);
+}
+
+.registro-password-group {
+  position: relative;
+}
+
+.registro-password-group .registro-input {
+  padding-right: 2.8rem;
+}
+
+.registro-eye-btn {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.btn-crear-cuenta {
+  background-color: #0f9d44;
+  border: none;
+  border-radius: 16px;
+  color: #ffffff;
+  font-size: 1rem;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-crear-cuenta:hover,
+.btn-crear-cuenta:focus {
+  background-color: #0c8539;
+  color: #ffffff;
+}
+
+.btn-crear-cuenta:active {
+  transform: scale(0.98);
+}
+
+.legal-note {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #94a3b8 !important;
+}

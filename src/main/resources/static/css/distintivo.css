@@ -1,0 +1,169 @@
+/* pantalla mi distintivo */
+
+.distintivo-screen {
+  background: linear-gradient(180deg, #fef3c7 0%, #fffbeb 130px, #ffffff 250px);
+}
+
+.back-link-distintivo {
+  color: #169a49;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-link-distintivo:hover {
+  color: #117a39;
+  text-decoration: underline;
+}
+
+.distintivo-title {
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.medal-showcase-card {
+  background: linear-gradient(180deg, #fefce8 0%, #fef6c7 100%);
+  border: 1.5px solid #fde047;
+  border-radius: 24px;
+  padding: 1.75rem 1.25rem 1.5rem;
+}
+
+.medal-icon-circle {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef08a 0%, #fbbf24 100%);
+  border: 4px solid #d97706;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.22);
+}
+
+.medal-award-icon {
+  font-size: 3.8rem;
+  color: #92400e;
+  line-height: 1;
+}
+
+.medal-level-text {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #92400e;
+}
+
+.medal-pill-green {
+  display: inline-block;
+  background-color: #0f9d44;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(15, 157, 68, 0.25);
+}
+
+.medal-validated-text {
+  color: #92400e;
+  font-size: 0.98rem;
+}
+
+.info-list-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.info-list-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.info-list-row:last-child {
+  border-bottom: none;
+}
+
+.info-row-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.icon-store {
+  background-color: #f3e8ff;
+  color: #7c3aed;
+}
+
+.icon-pin {
+  background-color: #ffe4e6;
+  color: #e11d48;
+}
+
+.icon-calendar {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.icon-valid {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.icon-iron {
+  background-color: #fce7f3;
+  color: #db2777;
+}
+
+.info-row-label {
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.2;
+}
+
+.info-row-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.distintivo-tip-box {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  color: #166534;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.btn-generar-qr {
+  background-color: #0f9d44;
+  border: none;
+  border-radius: 16px;
+  color: #ffffff;
+  font-size: 1rem;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-generar-qr:hover,
+.btn-generar-qr:focus {
+  background-color: #0c8539;
+  color: #ffffff;
+}
+
+.btn-generar-qr:active {
+  transform: scale(0.98);
+}

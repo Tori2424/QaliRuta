@@ -12,7 +12,7 @@
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  background-color: #fafbfc;
+  background: linear-gradient(180deg, #ffece8 0%, #fff7f5 65%, #fafbfc 100%);
   z-index: 1000;
 }
 

@@ -9,4 +9,6 @@ import org.springframework.stereotype.Repository;
 public interface MenuRepository extends JpaRepository<Menu, Long> {
     List<Menu> findByCategoriaId(Long categoriaId);
     List<Menu> findTop4ByOrderByIdDesc();
+    List<Menu> findByUsuarioId(Long usuarioId);
+    List<Menu> findTop4ByUsuarioIdOrderByIdDesc(Long usuarioId);
 }

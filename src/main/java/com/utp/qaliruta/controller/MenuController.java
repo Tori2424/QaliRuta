@@ -1,10 +1,13 @@
 package com.utp.qaliruta.controller;
 
 import com.utp.qaliruta.model.Menu;
+import com.utp.qaliruta.model.Usuario;
 import com.utp.qaliruta.service.CategoriaService;
 import com.utp.qaliruta.service.IngredienteService;
 import com.utp.qaliruta.service.MenuService;
+import com.utp.qaliruta.service.UsuarioService;
 import jakarta.validation.Valid;
+import java.util.Optional;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -22,20 +25,25 @@ public class MenuController {
     private final MenuService menuService;
     private final CategoriaService categoriaService;
     private final IngredienteService ingredienteService;
+    private final UsuarioService usuarioService;
 
     public MenuController(
             MenuService menuService,
             CategoriaService categoriaService,
-            IngredienteService ingredienteService) {
+            IngredienteService ingredienteService,
+            UsuarioService usuarioService) {
         this.menuService = menuService;
         this.categoriaService = categoriaService;
         this.ingredienteService = ingredienteService;
+        this.usuarioService = usuarioService;
     }
 
-    // LISTAR TODOS (READ)
+    // LISTAR TODOS LOS MENÚS DEL USUARIO ACTUAL (READ)
     @GetMapping
     public String listarMenus(Model model) {
-        model.addAttribute("listaMenus", menuService.listarTodos());
+        Optional<Usuario> usuarioOpt = usuarioService.obtenerUltimoRegistrado();
+        Long usuarioId = usuarioOpt.map(Usuario::getId).orElse(null);
+        model.addAttribute("listaMenus", menuService.listarPorUsuario(usuarioId));
         return "menus";
     }
 
@@ -80,6 +88,13 @@ public class MenuController {
         }
 
         boolean esEdicion = menu.getId() != null;
+        if (!esEdicion) {
+            // asignar al usuario registrado actual
+            usuarioService.obtenerUltimoRegistrado().ifPresent(menu::setUsuario);
+        } else {
+            // mantener el usuario original al editar
+            menuService.buscarPorId(menu.getId()).ifPresent(original -> menu.setUsuario(original.getUsuario()));
+        }
         menuService.guardar(menu);
 
         if (esEdicion) {

@@ -1,4 +1,8 @@
 /* PANTALLA DE INICIO  */
+.app-container {
+  background: linear-gradient(180deg, #e7f9ee 0%, #f5fcf7 130px, #fafbfc 250px);
+}
+
 .section-title {
   color: #1a202c;
 }

@@ -51,6 +51,10 @@ public class Menu {
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "usuario_id")
+    private Usuario usuario;
+
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
         name = "menu_ingredientes",
@@ -116,6 +120,14 @@ public class Menu {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 
     public List<Ingrediente> getIngredientes() {

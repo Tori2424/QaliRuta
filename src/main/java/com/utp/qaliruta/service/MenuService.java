@@ -22,6 +22,22 @@ public class MenuService {
     }
 
     @Transactional(readOnly = true)
+    public List<Menu> listarPorUsuario(Long usuarioId) {
+        if (usuarioId == null) {
+            return listarTodos();
+        }
+        return menuRepository.findByUsuarioId(usuarioId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Menu> listarRecientesPorUsuario(Long usuarioId) {
+        if (usuarioId == null) {
+            return listarRecientes();
+        }
+        return menuRepository.findTop4ByUsuarioIdOrderByIdDesc(usuarioId);
+    }
+
+    @Transactional(readOnly = true)
     public Optional<Menu> buscarPorId(Long id) {
         return menuRepository.findById(id);
     }

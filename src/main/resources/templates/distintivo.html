@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head
+    th:replace="~{fragments/componentes :: head-comun('QaliRuta - Mi Distintivo', '/css/distintivo.css')}"
+  ></head>
+
+  <body>
+    <div class="app-container distintivo-screen d-flex flex-column min-vh-100">
+      <header class="px-4 pt-4 pb-2">
+        <a th:href="@{/inicio}" class="back-link-distintivo d-inline-block mb-2">
+          ← Volver
+        </a>
+        <h2 class="fw-bold mb-0 distintivo-title">Mi Distintivo</h2>
+      </header>
+
+      <main class="px-4 py-3 flex-grow-1 pb-4">
+        <!-- tarjeta principal del distintivo oro -->
+        <div class="medal-showcase-card text-center mb-3 shadow-sm">
+          <div class="medal-icon-circle mb-2">
+            <i class="bi bi-award-fill medal-award-icon"></i>
+          </div>
+
+          <div class="medal-level-text mb-2">NIVEL ORO</div>
+
+          <div class="mb-3">
+            <span class="medal-pill-green">MENÚ NUTRITIVO Y SEGURO</span>
+          </div>
+
+          <p class="fw-bold mb-0 medal-validated-text">
+            ¡Tu local ha sido validado!
+          </p>
+        </div>
+
+        <!-- tarjeta de detalles del establecimiento -->
+        <div class="info-list-card mb-3">
+          <div class="info-list-row">
+            <div class="info-row-icon icon-store">
+              <i class="bi bi-shop"></i>
+            </div>
+            <div>
+              <div class="info-row-label">Local</div>
+              <div class="info-row-value" th:text="${nombreLocal}">El Buen Sabor</div>
+            </div>
+          </div>
+
+          <div class="info-list-row">
+            <div class="info-row-icon icon-pin">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div>
+              <div class="info-row-label">Dirección</div>
+              <div class="info-row-value" th:text="${direccionLocal}">Av. Perú 123, Lima</div>
+            </div>
+          </div>
+
+          <div class="info-list-row">
+            <div class="info-row-icon icon-calendar">
+              <i class="bi bi-calendar-event-fill"></i>
+            </div>
+            <div>
+              <div class="info-row-label">Fecha de validación</div>
+              <div class="info-row-value">13 de agosto, 2026</div>
+            </div>
+          </div>
+
+          <div class="info-list-row">
+            <div class="info-row-icon icon-valid">
+              <i class="bi bi-check-square-fill"></i>
+            </div>
+            <div>
+              <div class="info-row-label">Válido hasta</div>
+              <div class="info-row-value">30 de agosto, 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- nota informativa -->
+        <div class="distintivo-tip-box mb-4">
+          Tu cliente puede escanear el código QR para ver el menú del día, los
+          valores nutricionales y verificar tu certificación QaliRuta.
+        </div>
+
+        <!-- boton generar qr -->
+        <a
+          th:href="@{/distintivo/qr}"
+          class="btn btn-generar-qr w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 text-decoration-none"
+        >
+          <span>Generar QR</span>
+          <i class="bi bi-arrow-right"></i>
+        </a>
+      </main>
+    </div>
+  </body>
+</html>

@@ -3,9 +3,11 @@ package com.utp.qaliruta.config;
 import com.utp.qaliruta.model.Categoria;
 import com.utp.qaliruta.model.Ingrediente;
 import com.utp.qaliruta.model.Menu;
+import com.utp.qaliruta.model.Usuario;
 import com.utp.qaliruta.repository.CategoriaRepository;
 import com.utp.qaliruta.repository.IngredienteRepository;
 import com.utp.qaliruta.repository.MenuRepository;
+import com.utp.qaliruta.repository.UsuarioRepository;
 import java.util.List;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -17,14 +19,17 @@ public class DataInitializer implements CommandLineRunner {
     private final CategoriaRepository categoriaRepository;
     private final MenuRepository menuRepository;
     private final IngredienteRepository ingredienteRepository;
+    private final UsuarioRepository usuarioRepository;
 
     public DataInitializer(
             CategoriaRepository categoriaRepository,
             MenuRepository menuRepository,
-            IngredienteRepository ingredienteRepository) {
+            IngredienteRepository ingredienteRepository,
+            UsuarioRepository usuarioRepository) {
         this.categoriaRepository = categoriaRepository;
         this.menuRepository = menuRepository;
         this.ingredienteRepository = ingredienteRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
     @Override
@@ -54,7 +59,23 @@ public class DataInitializer implements CommandLineRunner {
             ingredienteRepository.saveAll(ingredientes);
         }
 
-        // 2. Inicializar Categorías y Menús si está vacío
+        // 2. Inicializar Usuario demo si la tabla está vacía
+        Usuario usuarioDemo = null;
+        if (usuarioRepository.count() == 0) {
+            usuarioDemo = new Usuario();
+            usuarioDemo.setNombreCompleto("José Pérez García");
+            usuarioDemo.setCorreo("jose@qaliruta.com");
+            usuarioDemo.setPassword("12345678");
+            usuarioDemo.setNombreLocal("El Buen Sabor");
+            usuarioDemo.setDireccionLocal("Av. Perú 123, Lima");
+            usuarioDemo.setTelefono("987654321");
+            usuarioDemo.setRol("ROLE_COMERCIANTE");
+            usuarioDemo = usuarioRepository.save(usuarioDemo);
+        } else {
+            usuarioDemo = usuarioRepository.findAll().get(0);
+        }
+
+        // 3. Inicializar Categorías y Menús si está vacío
         if (categoriaRepository.count() == 0) {
             Categoria catHemo = new Categoria(
                 "Alta en Hierro Hemínico",
@@ -74,33 +95,41 @@ public class DataInitializer implements CommandLineRunner {
             categoriaRepository.save(catEspeciales);
 
             Menu m1 = new Menu("Sangrecita con ensalada", 10.0, 29.5, "Sangrecita criolla con papita dorada y ensalada fresca con limón.", catHemo);
+            m1.setUsuario(usuarioDemo);
             ingredienteRepository.findByNombre("Sangrecita de pollo").ifPresent(i -> m1.getIngredientes().add(i));
             menuRepository.save(m1);
 
             Menu m2 = new Menu("Hígado encebollado con arroz", 9.0, 8.8, "Hígado de res encebollado acompañado de arroz blanco y papas.", catHemo);
+            m2.setUsuario(usuarioDemo);
             ingredienteRepository.findByNombre("Hígado de res").ifPresent(i -> m2.getIngredientes().add(i));
             ingredienteRepository.findByNombre("Arroz blanco").ifPresent(i -> m2.getIngredientes().add(i));
             menuRepository.save(m2);
 
             Menu m3 = new Menu("Lentejas con espinaca", 8.0, 6.0, "Lentejas guisadas con espinaca fresca y ensalada cítrica.", catMenestras);
+            m3.setUsuario(usuarioDemo);
             ingredienteRepository.findByNombre("Lentejas cocidas").ifPresent(i -> m3.getIngredientes().add(i));
             ingredienteRepository.findByNombre("Espinaca fresca").ifPresent(i -> m3.getIngredientes().add(i));
             menuRepository.save(m3);
 
             Menu m4 = new Menu("Chaufa de sangrecita", 11.0, 30.3, "Arroz chaufa nutritivo salteado con sangrecita y cebolla china.", catHemo);
+            m4.setUsuario(usuarioDemo);
             ingredienteRepository.findByNombre("Sangrecita de pollo").ifPresent(i -> m4.getIngredientes().add(i));
             ingredienteRepository.findByNombre("Arroz blanco").ifPresent(i -> m4.getIngredientes().add(i));
             menuRepository.save(m4);
 
             Menu m5 = new Menu("Caldo de quinua con bazo", 7.0, 33.3, "Sopa reconstituyente de quinua andina y bazo de res.", catEspeciales);
+            m5.setUsuario(usuarioDemo);
             ingredienteRepository.findByNombre("Bazo de res").ifPresent(i -> m5.getIngredientes().add(i));
             ingredienteRepository.findByNombre("Quinua").ifPresent(i -> m5.getIngredientes().add(i));
             menuRepository.save(m5);
         }
 
-        // 3. Vincular ingredientes a menús que aún no los tengan asociados en base de datos
+        // 4. Vincular ingredientes a menús que aún no los tengan asociados
         List<Menu> menusSinIngredientes = menuRepository.findAll();
         for (Menu m : menusSinIngredientes) {
+            if (m.getUsuario() == null && usuarioDemo != null) {
+                m.setUsuario(usuarioDemo);
+            }
             if (m.getIngredientes() == null || m.getIngredientes().isEmpty()) {
                 if (m.getNombre().toLowerCase().contains("sangrecita")) {
                     ingredienteRepository.findByNombre("Sangrecita de pollo").ifPresent(i -> m.getIngredientes().add(i));
@@ -120,14 +149,13 @@ public class DataInitializer implements CommandLineRunner {
                 if (m.getNombre().toLowerCase().contains("arroz") || m.getNombre().toLowerCase().contains("chaufa")) {
                     ingredienteRepository.findByNombre("Arroz blanco").ifPresent(i -> m.getIngredientes().add(i));
                 }
-                // Si es el menú personalizado creado previamente con hierro 33.9 mg
                 if (Math.abs(m.getContenidoHierro() - 33.9) < 0.1) {
                     ingredienteRepository.findByNombre("Sangrecita de pollo").ifPresent(i -> m.getIngredientes().add(i));
                     ingredienteRepository.findByNombre("Frijol negro").ifPresent(i -> m.getIngredientes().add(i));
                     ingredienteRepository.findByNombre("Arroz blanco").ifPresent(i -> m.getIngredientes().add(i));
                 }
-                menuRepository.save(m);
             }
+            menuRepository.save(m);
         }
     }
 }

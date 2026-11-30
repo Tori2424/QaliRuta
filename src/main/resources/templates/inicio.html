@@ -20,11 +20,13 @@
             class="bi bi-headset text-success fs-3 me-3 cursor-pointer"
             onclick="window.location.href = '/contacto'"
           ></i>
-          <div
-            class="user-avatar bg-success text-white fw-bold d-flex align-items-center justify-content-center"
-          >
-            J
-          </div>
+          <a th:href="@{/perfil}" class="text-decoration-none">
+            <div
+              class="user-avatar bg-success text-white fw-bold d-flex align-items-center justify-content-center cursor-pointer"
+            >
+              J
+            </div>
+          </a>
         </div>
       </header>
 
@@ -78,12 +80,14 @@
             </div>
 
             <div class="col-6">
-              <div class="action-card bg-soft-yellow text-center">
-                <div class="icon-circle bg-white shadow-sm mb-2 mx-auto">
-                  <i class="bi bi-trophy-fill text-warning fs-4"></i>
+              <a th:href="@{/distintivo}" class="text-decoration-none">
+                <div class="action-card bg-soft-yellow text-center">
+                  <div class="icon-circle bg-white shadow-sm mb-2 mx-auto">
+                    <i class="bi bi-trophy-fill text-warning fs-4"></i>
+                  </div>
+                  <span class="fw-bold small text-gold">Mi Distintivo</span>
                 </div>
-                <span class="fw-bold small text-gold">Mi Distintivo</span>
-              </div>
+              </a>
             </div>
           </div>
         </div>

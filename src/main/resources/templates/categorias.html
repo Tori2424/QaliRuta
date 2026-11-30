@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
   <head
-    th:replace="~{fragments/componentes :: head-comun('Categorías - QaliRuta', 'ninguno')}"
+    th:replace="~{fragments/componentes :: head-comun('Categorías - QaliRuta', '/css/categorias.css')}"
   ></head>
 
   <body>
     <div class="app-container d-flex flex-column min-vh-100">
-      <header class="sticky-top-header bg-white px-4 pt-4 pb-3 border-bottom">
+      <header class="sticky-top-header px-4 pt-4 pb-3 border-bottom">
         <div class="d-flex justify-content-between align-items-center">
           <div>
             <a th:href="@{/menus}" class="text-success text-decoration-none small fw-semibold d-block mb-1">
