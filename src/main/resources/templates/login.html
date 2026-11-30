@@ -30,7 +30,19 @@
         <h3 class="fw-bold mb-1">Bienvenido de vuelta!</h3>
         <p class="text-muted small mb-4">Ingresa a tu cuenta para continuar</p>
 
-        <form>
+        <form th:action="@{/login}" method="post">
+
+          <!-- mensaje de error al fallar el login -->
+          <div th:if="${param.error}" class="alert alert-danger rounded-4 small py-2 px-3 mb-3">
+            <i class="bi bi-exclamation-circle-fill me-1"></i>
+            Correo o contraseña incorrectos.
+          </div>
+          <!-- mensaje de sesion cerrada correctamente -->
+          <div th:if="${param.logout}" class="alert alert-success rounded-4 small py-2 px-3 mb-3">
+            <i class="bi bi-check-circle-fill me-1"></i>
+            Sesión cerrada correctamente.
+          </div>
+
           <div class="mb-3">
             <label
               class="form-label text-secondary fw-semibold small tracking-wide"
@@ -44,6 +56,7 @@
               </span>
               <input
                 type="email"
+                name="correo"
                 class="form-control border-start-0 ps-2"
                 placeholder="ejemplo@correo.com"
               />
@@ -64,6 +77,7 @@
               <input
                 type="password"
                 id="passwordInput"
+                name="password"
                 class="form-control border-start-0 border-end-0 ps-2"
                 placeholder="••••••••••"
               />
@@ -86,10 +100,10 @@
             >
           </div>
 
-          <a
-            href="/inicio"
+          <button
+            type="submit"
             class="btn btn-success w-100 rounded-pill py-3 fw-bold mb-3 shadow-sm"
-            >Ingresar</a
+            >Ingresar</button
           >
         </form>
       </main>

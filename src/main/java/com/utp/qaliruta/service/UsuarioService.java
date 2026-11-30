@@ -4,6 +4,8 @@ import com.utp.qaliruta.model.Usuario;
 import com.utp.qaliruta.repository.UsuarioRepository;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,22 +13,23 @@ import org.springframework.transaction.annotation.Transactional;
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<Usuario> listarTodos() {
         return usuarioRepository.findAll();
     }
 
-    // obtiene el ultimo usuario registrado como respaldo temporal antes de activar sesiones
-    public Optional<Usuario> obtenerUltimoRegistrado() {
-        List<Usuario> usuarios = usuarioRepository.findAll();
-        if (usuarios.isEmpty()) {
+    // obtiene el usuario de la sesion actual mediante spring security
+    public Optional<Usuario> obtenerUsuarioAutenticado(Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated()) {
             return Optional.empty();
         }
-        return Optional.of(usuarios.get(usuarios.size() - 1));
+        return buscarPorCorreo(authentication.getName());
     }
 
     public Optional<Usuario> buscarPorCorreo(String correo) {
@@ -37,11 +40,12 @@ public class UsuarioService {
         return usuarioRepository.existsByCorreo(normalizarCorreo(correo));
     }
 
-    // normaliza datos y guarda el nuevo usuario con rol comerciante por defecto
+    // normaliza datos, encripta la contraseña con bcrypt y guarda el nuevo usuario
     @Transactional
     public Usuario registrar(Usuario usuario) {
         usuario.setNombreCompleto(usuario.getNombreCompleto().trim());
         usuario.setCorreo(normalizarCorreo(usuario.getCorreo()));
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
         usuario.setNombreLocal(usuario.getNombreLocal().trim());
         usuario.setDireccionLocal(usuario.getDireccionLocal().trim());
         usuario.setTelefono(usuario.getTelefono().trim());

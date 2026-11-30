@@ -8,6 +8,7 @@ import com.utp.qaliruta.service.MenuService;
 import com.utp.qaliruta.service.UsuarioService;
 import jakarta.validation.Valid;
 import java.util.Optional;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -40,8 +41,8 @@ public class MenuController {
 
     // LISTAR TODOS LOS MENÚS DEL USUARIO ACTUAL (READ)
     @GetMapping
-    public String listarMenus(Model model) {
-        Optional<Usuario> usuarioOpt = usuarioService.obtenerUltimoRegistrado();
+    public String listarMenus(Model model, Authentication authentication) {
+        Optional<Usuario> usuarioOpt = usuarioService.obtenerUsuarioAutenticado(authentication);
         Long usuarioId = usuarioOpt.map(Usuario::getId).orElse(null);
         model.addAttribute("listaMenus", menuService.listarPorUsuario(usuarioId));
         return "menus";
@@ -78,7 +79,8 @@ public class MenuController {
             @Valid @ModelAttribute("menu") Menu menu,
             BindingResult result,
             Model model,
-            RedirectAttributes flash) {
+            RedirectAttributes flash,
+            Authentication authentication) {
 
         if (result.hasErrors()) {
             model.addAttribute("listaCategorias", categoriaService.listarTodas());
@@ -89,8 +91,8 @@ public class MenuController {
 
         boolean esEdicion = menu.getId() != null;
         if (!esEdicion) {
-            // asignar al usuario registrado actual
-            usuarioService.obtenerUltimoRegistrado().ifPresent(menu::setUsuario);
+            // asignar al usuario autenticado actual
+            usuarioService.obtenerUsuarioAutenticado(authentication).ifPresent(menu::setUsuario);
         } else {
             // mantener el usuario original al editar
             menuService.buscarPorId(menu.getId()).ifPresent(original -> menu.setUsuario(original.getUsuario()));

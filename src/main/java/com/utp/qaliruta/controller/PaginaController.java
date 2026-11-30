@@ -4,6 +4,7 @@ import com.utp.qaliruta.model.Usuario;
 import com.utp.qaliruta.service.MenuService;
 import com.utp.qaliruta.service.UsuarioService;
 import java.util.Optional;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,16 +28,17 @@ public class PaginaController {
     }
 
     @GetMapping("/inicio")
-    public String mostrarInicio(Model model) {
-        // obtenemos el usuario actual o ultimo registrado
-        Optional<Usuario> usuarioOpt = usuarioService.obtenerUltimoRegistrado();
+    public String mostrarInicio(Model model, Authentication authentication) {
+        // obtenemos el usuario autenticado desde spring security
+        Optional<Usuario> usuarioOpt = usuarioService.obtenerUsuarioAutenticado(authentication);
         Long usuarioId = usuarioOpt.map(Usuario::getId).orElse(null);
 
         // listamos los menus recientes pertenecientes al usuario actual
         model.addAttribute("listaMenus", menuService.listarRecientesPorUsuario(usuarioId));
 
-        // nombre del usuario o saludo
-        String nombreUsuario = usuarioOpt.map(Usuario::getNombreCompleto).orElse("José");
+        // primer nombre del usuario para el saludo
+        String nombreCompleto = usuarioOpt.map(Usuario::getNombreCompleto).orElse("Usuario");
+        String nombreUsuario = nombreCompleto.split(" ")[0];
         model.addAttribute("nombreUsuario", nombreUsuario);
 
         // th:if para mostrar u ocultar el distintivo de oro
@@ -56,20 +58,20 @@ public class PaginaController {
     }
 
     @GetMapping("/distintivo")
-    public String distintivo(Model model) {
-        cargarDatosLocal(model);
+    public String distintivo(Model model, Authentication authentication) {
+        cargarDatosLocal(model, authentication);
         return "distintivo";
     }
 
     @GetMapping("/distintivo/qr")
-    public String codigoQr(Model model) {
-        cargarDatosLocal(model);
+    public String codigoQr(Model model, Authentication authentication) {
+        cargarDatosLocal(model, authentication);
         return "codigo_qr";
     }
 
-    // carga nombre y direccion del local registrado o valores demo si aun no hay usuario
-    private void cargarDatosLocal(Model model) {
-        Optional<Usuario> usuarioOpt = usuarioService.obtenerUltimoRegistrado();
+    // carga nombre y direccion del local del usuario autenticado
+    private void cargarDatosLocal(Model model, Authentication authentication) {
+        Optional<Usuario> usuarioOpt = usuarioService.obtenerUsuarioAutenticado(authentication);
         String nombreLocal = usuarioOpt.map(Usuario::getNombreLocal).orElse("El Buen Sabor");
         String direccionLocal = usuarioOpt.map(Usuario::getDireccionLocal).orElse("Av. Perú 123, Lima");
         model.addAttribute("nombreLocal", nombreLocal);

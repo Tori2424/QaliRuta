@@ -10,6 +10,7 @@ import com.utp.qaliruta.repository.MenuRepository;
 import com.utp.qaliruta.repository.UsuarioRepository;
 import java.util.List;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,16 +21,19 @@ public class DataInitializer implements CommandLineRunner {
     private final MenuRepository menuRepository;
     private final IngredienteRepository ingredienteRepository;
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public DataInitializer(
             CategoriaRepository categoriaRepository,
             MenuRepository menuRepository,
             IngredienteRepository ingredienteRepository,
-            UsuarioRepository usuarioRepository) {
+            UsuarioRepository usuarioRepository,
+            PasswordEncoder passwordEncoder) {
         this.categoriaRepository = categoriaRepository;
         this.menuRepository = menuRepository;
         this.ingredienteRepository = ingredienteRepository;
         this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -59,20 +63,27 @@ public class DataInitializer implements CommandLineRunner {
             ingredienteRepository.saveAll(ingredientes);
         }
 
-        // 2. Inicializar Usuario demo si la tabla está vacía
+        // 2. Inicializar Usuario demo o encriptar contraseñas previas sin bcrypt
         Usuario usuarioDemo = null;
         if (usuarioRepository.count() == 0) {
             usuarioDemo = new Usuario();
             usuarioDemo.setNombreCompleto("José Pérez García");
             usuarioDemo.setCorreo("jose@qaliruta.com");
-            usuarioDemo.setPassword("12345678");
+            usuarioDemo.setPassword(passwordEncoder.encode("12345678"));
             usuarioDemo.setNombreLocal("El Buen Sabor");
             usuarioDemo.setDireccionLocal("Av. Perú 123, Lima");
             usuarioDemo.setTelefono("987654321");
             usuarioDemo.setRol("ROLE_COMERCIANTE");
             usuarioDemo = usuarioRepository.save(usuarioDemo);
         } else {
-            usuarioDemo = usuarioRepository.findAll().get(0);
+            List<Usuario> usuariosExistentes = usuarioRepository.findAll();
+            for (Usuario u : usuariosExistentes) {
+                if (u.getPassword() != null && !u.getPassword().startsWith("$2")) {
+                    u.setPassword(passwordEncoder.encode(u.getPassword()));
+                    usuarioRepository.save(u);
+                }
+            }
+            usuarioDemo = usuariosExistentes.get(0);
         }
 
         // 3. Inicializar Categorías y Menús si está vacío
