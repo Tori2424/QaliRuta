@@ -31,7 +31,6 @@
       </header>
 
       <main>
-        <!-- esto funcionara solo si "esOro" es true -->
         <div class="px-3 mb-4" th:if="${esOro}">
           <div
             class="badge-oro rounded-pill py-2 px-3 d-flex align-items-center justify-content-center"
@@ -130,13 +129,11 @@
             >
           </div>
 
-          <!-- Mensaje cuando no hay menús recientes -->
           <div th:if="${#lists.isEmpty(listaMenus)}" class="text-center py-4">
             <i class="bi bi-clock-history text-muted empty-state-icon d-block mb-2"></i>
             <p class="text-muted small mb-0">No tienes menús recientes</p>
           </div>
 
-          <!-- Thymeleaf repetira este bloque por cada menu en la BD -->
           <div
             th:each="menu : ${listaMenus}"
             class="recent-menu-card d-flex align-items-center p-3 mb-3 bg-white"

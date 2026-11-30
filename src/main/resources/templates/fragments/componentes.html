@@ -8,12 +8,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="/css/global.css">
     
-    <!-- css especifico, solo renderiza si le enviamos un archivo -->
     <link th:if="${cssPropio != 'ninguno'}" rel="stylesheet" th:href="${cssPropio}">
 </head>
 <body>
 
-    <!-- barra inferior -->
     <footer th:fragment="footer-nav(paginaActiva)" class="bottom-nav bg-white d-flex justify-content-between align-items-center px-4 py-2">
         
         <div th:class="'nav-item text-center cursor-pointer ' + (${paginaActiva == 'inicio'} ? 'active text-success' : 'text-muted')" onclick="window.location.href = '/inicio'">

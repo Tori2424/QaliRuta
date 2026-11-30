@@ -56,7 +56,6 @@
   justify-content: center;
 }
 
-/* MAPA SIMULADO */
 .map-container {
   height: 160px;
   border-radius: 20px;
@@ -109,7 +108,6 @@
   left: 55%;
 }
 
-/* MENÚS RECIENTES */
 .recent-menu-card {
   border-radius: 20px;
   border: 1px solid #f1f5f9;

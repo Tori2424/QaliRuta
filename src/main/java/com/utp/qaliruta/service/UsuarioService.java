@@ -24,7 +24,6 @@ public class UsuarioService {
         return usuarioRepository.findAll();
     }
 
-    // obtiene el usuario de la sesion actual mediante spring security
     public Optional<Usuario> obtenerUsuarioAutenticado(Authentication authentication) {
         if (authentication == null || !authentication.isAuthenticated()) {
             return Optional.empty();

@@ -39,7 +39,7 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) throws Exception {
-        // 1. Inicializar Ingredientes si la tabla está vacía
+        // incializar ingredientes si está vacio
         if (ingredienteRepository.count() == 0) {
             List<Ingrediente> ingredientes = List.of(
                 new Ingrediente("Sangrecita de pollo", 29.5),
@@ -63,7 +63,7 @@ public class DataInitializer implements CommandLineRunner {
             ingredienteRepository.saveAll(ingredientes);
         }
 
-        // 2. Inicializar Usuario demo o encriptar contraseñas previas sin bcrypt
+        // inicializa usuario demo o encripta contraseñas previas sin bcrypt
         Usuario usuarioDemo = null;
         if (usuarioRepository.count() == 0) {
             usuarioDemo = new Usuario();
@@ -86,7 +86,7 @@ public class DataInitializer implements CommandLineRunner {
             usuarioDemo = usuariosExistentes.get(0);
         }
 
-        // 3. Inicializar Categorías y Menús si está vacío
+        // inicializa categorias y menus si está vacio
         if (categoriaRepository.count() == 0) {
             Categoria catHemo = new Categoria(
                 "Alta en Hierro Hemínico",
@@ -135,7 +135,7 @@ public class DataInitializer implements CommandLineRunner {
             menuRepository.save(m5);
         }
 
-        // 4. Vincular ingredientes a menús que aún no los tengan asociados
+        // vincula ingredientes a menús existentes si no tienen ninguno
         List<Menu> menusSinIngredientes = menuRepository.findAll();
         for (Menu m : menusSinIngredientes) {
             if (m.getUsuario() == null && usuarioDemo != null) {

@@ -23,14 +23,14 @@ public class CategoriaController {
         this.categoriaService = categoriaService;
     }
 
-    // LISTAR TODAS (READ)
+    // listar todas
     @GetMapping
     public String listarCategorias(Model model) {
         model.addAttribute("listaCategorias", categoriaService.listarTodas());
         return "categorias";
     }
 
-    // FORMULARIO DE NUEVA CATEGORÍA (CREATE)
+    // formulario de nueva categoría (CREATE)
     @GetMapping("/nueva")
     public String mostrarFormularioNueva(Model model) {
         model.addAttribute("categoria", new Categoria());
@@ -38,7 +38,7 @@ public class CategoriaController {
         return "categoria_form";
     }
 
-    // FORMULARIO DE EDICIÓN (UPDATE - LECTURA)
+    // formulario de edición de categoría (UPDATE)
     @GetMapping("/editar/{id}")
     public String mostrarFormularioEditar(@PathVariable("id") Long id, Model model, RedirectAttributes flash) {
         var catOpt = categoriaService.buscarPorId(id);
@@ -51,7 +51,7 @@ public class CategoriaController {
         return "categoria_form";
     }
 
-    // GUARDAR O ACTUALIZAR (CREATE / UPDATE con VALIDACIONES)
+    // guardar o actualizar una categoría (CREATE/UPDATE)
     @PostMapping("/guardar")
     public String guardarCategoria(
             @Valid @ModelAttribute("categoria") Categoria categoria,
@@ -76,7 +76,7 @@ public class CategoriaController {
         return "redirect:/categorias";
     }
 
-    // ELIMINAR (DELETE)
+    // eliminar categoría (DELETE)
     @GetMapping("/eliminar/{id}")
     public String eliminarCategoria(@PathVariable("id") Long id, RedirectAttributes flash) {
         try {

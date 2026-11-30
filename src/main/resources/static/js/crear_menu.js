@@ -23,7 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Inicializar contador al cargar la página (para modo edición)
     const seleccionadosIniciales = document.querySelectorAll('.ingredient-card.selected');
     if (contadorTexto && seleccionadosIniciales.length > 0) {
         contadorTexto.textContent = `SUGERENCIAS RICAS EN HIERRO (${seleccionadosIniciales.length} SELECCIONADOS)`;

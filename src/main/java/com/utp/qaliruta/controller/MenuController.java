@@ -39,7 +39,7 @@ public class MenuController {
         this.usuarioService = usuarioService;
     }
 
-    // LISTAR TODOS LOS MENÚS DEL USUARIO ACTUAL (READ)
+    // lista todos los menus del usuario autenticado (READ)
     @GetMapping
     public String listarMenus(Model model, Authentication authentication) {
         Optional<Usuario> usuarioOpt = usuarioService.obtenerUsuarioAutenticado(authentication);
@@ -48,7 +48,7 @@ public class MenuController {
         return "menus";
     }
 
-    // FORMULARIO DE NUEVO MENÚ (CREATE)
+    // formulario de nuevo menú (CREATE)
     @GetMapping("/nuevo")
     public String mostrarFormularioNuevo(Model model) {
         model.addAttribute("menu", new Menu());
@@ -58,7 +58,7 @@ public class MenuController {
         return "crear_menu";
     }
 
-    // FORMULARIO DE EDICIÓN (UPDATE - LECTURA DE DATOS A EDITAR)
+    // formulario de edición de menú (UPDATE)
     @GetMapping("/editar/{id}")
     public String mostrarFormularioEditar(@PathVariable("id") Long id, Model model, RedirectAttributes flash) {
         var menuOpt = menuService.buscarPorId(id);
@@ -73,7 +73,7 @@ public class MenuController {
         return "crear_menu";
     }
 
-    // GUARDAR O ACTUALIZAR (CREATE / UPDATE con VALIDACIONES)
+    // guardar o actualizar un menú (CREATE/UPDATE)
     @PostMapping("/guardar")
     public String guardarMenu(
             @Valid @ModelAttribute("menu") Menu menu,
