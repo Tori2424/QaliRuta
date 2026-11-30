@@ -3,6 +3,8 @@ package com.utp.qaliruta.controller;
 import com.utp.qaliruta.model.Usuario;
 import com.utp.qaliruta.service.MenuService;
 import com.utp.qaliruta.service.UsuarioService;
+import com.utp.qaliruta.util.FormatoUtil;
+import com.utp.qaliruta.util.NutricionUtil;
 import java.util.Optional;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -29,21 +31,22 @@ public class PaginaController {
 
     @GetMapping("/inicio")
     public String mostrarInicio(Model model, Authentication authentication) {
-        // obtenemos el usuario autenticado desde spring security
         Optional<Usuario> usuarioOpt = usuarioService.obtenerUsuarioAutenticado(authentication);
         Long usuarioId = usuarioOpt.map(Usuario::getId).orElse(null);
 
-        // listamos los menus recientes pertenecientes al usuario actual
         model.addAttribute("listaMenus", menuService.listarRecientesPorUsuario(usuarioId));
 
-        // primer nombre del usuario para el saludo
         String nombreCompleto = usuarioOpt.map(Usuario::getNombreCompleto).orElse("Usuario");
-        String nombreUsuario = nombreCompleto.split(" ")[0];
+        String nombreUsuario = FormatoUtil.capitalizarPalabras(nombreCompleto.split(" ")[0]);
         model.addAttribute("nombreUsuario", nombreUsuario);
 
-        // th:if para mostrar u ocultar el distintivo de oro
-        boolean usuarioTieneOro = true;
-        model.addAttribute("esOro", usuarioTieneOro);
+        boolean esOro = menuService.tieneMenuOroPorUsuario(usuarioId);
+        double hierroPromedio = menuService.calcularHierroPromedioPorUsuario(usuarioId);
+        double porcentajeDiario = NutricionUtil.calcularPorcentajeDiario(hierroPromedio);
+
+        model.addAttribute("esOro", esOro);
+        model.addAttribute("hierroPromedio", FormatoUtil.formatearHierro(hierroPromedio));
+        model.addAttribute("porcentajeDiario", FormatoUtil.formatearPorcentajeDiario(porcentajeDiario));
         return "inicio";
     }
 
@@ -74,8 +77,10 @@ public class PaginaController {
         Optional<Usuario> usuarioOpt = usuarioService.obtenerUsuarioAutenticado(authentication);
         String nombreLocal = usuarioOpt.map(Usuario::getNombreLocal).orElse("El Buen Sabor");
         String direccionLocal = usuarioOpt.map(Usuario::getDireccionLocal).orElse("Av. Perú 123, Lima");
-        model.addAttribute("nombreLocal", nombreLocal);
+
+        model.addAttribute("nombreLocal", FormatoUtil.capitalizarPalabras(nombreLocal));
         model.addAttribute("direccionLocal", direccionLocal);
+        model.addAttribute("fechaVencimiento", FormatoUtil.formatearFechaLegible(FormatoUtil.calcularFechaVencimiento()));
     }
 
     @GetMapping("/contacto")

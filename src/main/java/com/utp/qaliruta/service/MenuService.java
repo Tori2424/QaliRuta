@@ -2,6 +2,7 @@ package com.utp.qaliruta.service;
 
 import com.utp.qaliruta.model.Menu;
 import com.utp.qaliruta.repository.MenuRepository;
+import com.utp.qaliruta.util.NutricionUtil;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
@@ -60,5 +61,18 @@ public class MenuService {
     @Transactional
     public void eliminar(Long id) {
         menuRepository.deleteById(id);
+    }
+
+    // calcula el hierro promedio de los menus del usuario usando NutricionUtil
+    @Transactional(readOnly = true)
+    public double calcularHierroPromedioPorUsuario(Long usuarioId) {
+        List<Menu> menus = listarPorUsuario(usuarioId);
+        return NutricionUtil.calcularHierroPromedio(menus);
+    }
+
+    // indica si al menos uno de los menus del usuario califica para distintivo oro
+    @Transactional(readOnly = true)
+    public boolean tieneMenuOroPorUsuario(Long usuarioId) {
+        return listarPorUsuario(usuarioId).stream().anyMatch(NutricionUtil::calificaParaOro);
     }
 }
