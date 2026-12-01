@@ -108,7 +108,7 @@ public class MenuController {
         return "redirect:/menus";
     }
 
-    // ELIMINAR REGISTRO (DELETE)
+    // elimina registro de menú (DELETE)
     @GetMapping("/eliminar/{id}")
     public String eliminarMenu(@PathVariable("id") Long id, RedirectAttributes flash) {
         try {

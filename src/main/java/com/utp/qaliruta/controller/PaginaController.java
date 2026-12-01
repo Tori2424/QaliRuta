@@ -37,8 +37,10 @@ public class PaginaController {
         model.addAttribute("listaMenus", menuService.listarRecientesPorUsuario(usuarioId));
 
         String nombreCompleto = usuarioOpt.map(Usuario::getNombreCompleto).orElse("Usuario");
-        String nombreUsuario = FormatoUtil.capitalizarPalabras(nombreCompleto.split(" ")[0]);
+        String nombreUsuario = FormatoUtil.capitalizarPalabras(nombreCompleto.trim().split("\\s+")[0]);
+        String inicialUsuario = nombreUsuario.isEmpty() ? "U" : nombreUsuario.substring(0, 1).toUpperCase();
         model.addAttribute("nombreUsuario", nombreUsuario);
+        model.addAttribute("inicialUsuario", inicialUsuario);
 
         boolean esOro = menuService.tieneMenuOroPorUsuario(usuarioId);
         double hierroPromedio = menuService.calcularHierroPromedioPorUsuario(usuarioId);
@@ -56,7 +58,22 @@ public class PaginaController {
     }
 
     @GetMapping("/perfil")
-    public String perfil() {
+    public String perfil(Model model, Authentication authentication) {
+        Optional<Usuario> usuarioOpt = usuarioService.obtenerUsuarioAutenticado(authentication);
+        Long usuarioId = usuarioOpt.map(Usuario::getId).orElse(null);
+
+        String nombreCompleto = usuarioOpt.map(Usuario::getNombreCompleto).orElse("Usuario");
+        String nombreFormateado = FormatoUtil.capitalizarPalabras(nombreCompleto);
+        String inicialUsuario = nombreFormateado.isEmpty() ? "U" : nombreFormateado.substring(0, 1).toUpperCase();
+        String nombreLocal = usuarioOpt.map(Usuario::getNombreLocal).orElse("El Buen Sabor");
+        String direccionLocal = usuarioOpt.map(Usuario::getDireccionLocal).orElse("Lima, Perú");
+        int totalMenus = menuService.listarPorUsuario(usuarioId).size();
+
+        model.addAttribute("nombreCompleto", nombreFormateado);
+        model.addAttribute("inicialUsuario", inicialUsuario);
+        model.addAttribute("nombreLocal", FormatoUtil.capitalizarPalabras(nombreLocal));
+        model.addAttribute("direccionLocal", direccionLocal);
+        model.addAttribute("totalMenus", totalMenus);
         return "perfil";
     }
 

@@ -23,7 +23,7 @@ public class NutricionUtil {
                 .filter(i -> i.getContenidoHierro() != null)
                 .mapToDouble(Ingrediente::getContenidoHierro)
                 .sum();
-        return sumIngredientes > 0 ? sumIngredientes : menu.getContenidoHierro();
+        return sumIngredientes > 0 ? sumIngredientes : (menu.getContenidoHierro() != null ? menu.getContenidoHierro() : 0.0);
     }
 
     public static double calcularPorcentajeDiario(double hierroMg) {

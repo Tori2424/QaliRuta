@@ -1,0 +1,8 @@
+.sticky-top-header {
+  background: linear-gradient(180deg, #ffe4e6 0%, #fff1f2 65%, #ffffff 100%);
+}
+
+.ingrediente-icon-box {
+  width: 40px;
+  height: 40px;
+}

@@ -7,10 +7,10 @@ import java.util.Locale;
 public class FormatoUtil {
 
     private static final DateTimeFormatter FORMATO_FECHA_LEGIBLE =
-            DateTimeFormatter.ofPattern("d 'de' MMMM, yyyy", new Locale("es", "PE"));
+            DateTimeFormatter.ofPattern("d 'de' MMMM, yyyy", Locale.of("es", "PE"));
 
     private static final DateTimeFormatter FORMATO_FECHA_CORTA =
-            DateTimeFormatter.ofPattern("d MMM yyyy", new Locale("es", "PE"));
+            DateTimeFormatter.ofPattern("d MMM yyyy", Locale.of("es", "PE"));
 
     private FormatoUtil() {
     }
@@ -30,16 +30,16 @@ public class FormatoUtil {
     }
 
     public static String formatearHierro(double hierroMg) {
-        return String.format("%.2f mg", hierroMg);
+        return String.format(Locale.US, "%.2f mg", hierroMg);
     }
 
     public static String formatearPorcentajeDiario(double porcentaje) {
-        return String.format("%.0f%%", porcentaje);
+        return String.format(Locale.US, "%.0f%%", porcentaje);
     }
 
     public static String formatearPrecio(Double precio) {
         if (precio == null) return "S/ 0.00";
-        return String.format("S/ %.2f", precio);
+        return String.format(Locale.US, "S/ %.2f", precio);
     }
 
     public static String capitalizarPalabras(String texto) {
